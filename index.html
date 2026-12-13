@@ -458,5 +458,19 @@
   Fan-made watch guide. Not affiliated with Marvel Studios or Disney.
 </footer>
 
+<script>
+/* Remembers which cards you've ticked, in this browser only (localStorage). */
+{
+  const KEY = 'doomsday-watch-tree:watched';
+  const boxes = [...document.querySelectorAll('.leaf input[type=checkbox]')];
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  for (const b of boxes) b.checked = saved.includes(b.id);
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.id))); } catch (e) {}
+  };
+  for (const b of boxes) b.addEventListener('change', save);
+}
+</script>
 </body>
 </html>

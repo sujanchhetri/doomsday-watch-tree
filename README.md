@@ -9,7 +9,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-builder-CE422B?style=for-the-badge&logo=rust&logoColor=white)
-![No JS](https://img.shields.io/badge/JavaScript-0_lines-0f141c?style=for-the-badge)
+![Tiny JS](https://img.shields.io/badge/JavaScript-12_lines-0f141c?style=for-the-badge)
 
 ![Release](https://img.shields.io/badge/In_cinemas-17_Dec_2026_(AU)_·_18_Dec_worldwide-ff4d5e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
@@ -48,8 +48,9 @@
 - 📱 **Responsive.** Horizontal tree on desktop, vertical tree on mobile.
 - 🎬 **Animated.** Cascading entrance, energy connectors, a glitching title and card hover effects, all in CSS. Motion switches off for users who turn on "reduce motion".
 - 🦀 **Data-driven, built with Rust.** Every title lives in one TOML file. A small Rust program checks it and generates the page.
-- 👁️ **Visitor counter.** A live count in the footer from [hits.sh](https://hits.sh), served as a plain image, so the page still has no JavaScript. The README has its own **repo views** badge, so README visits don't inflate the site count.
-- ⚡ **Zero runtime dependencies.** The output is one static HTML file with no JavaScript.
+- 👁️ **Visitor counter.** A live count in the footer from [hits.sh](https://hits.sh), served as a plain image. The README has its own **repo views** badge, so README visits don't inflate the site count.
+- 💾 **Remembers your progress.** Ticks are saved in your browser (localStorage), so they're still there when you come back. Nothing is sent anywhere.
+- ⚡ **Zero runtime dependencies.** The output is one static HTML file. The only script is the 12-line progress saver.
 
 <div align="center">
 <img src="assets/preview-mobile.png" alt="Mobile preview" width="280">
