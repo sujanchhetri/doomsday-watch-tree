@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road to Avengers: Doomsday — Watch Tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090d;
+    --panel:#0f141c;
+    --line:#2b3a2f;
+    --doom:#3dff8a;       /* Doom green */
+    --doom-dim:#1d7a45;
+    --steel:#9aa7b4;
+    --text:#e8edf2;
+    --must:#ff4d5e;
+    --rec:#f5b942;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(61,255,138,.18), transparent 55%),
+      radial-gradient(circle at 15% 80%, rgba(80,120,255,.08), transparent 40%),
+      var(--bg);
+    min-height:100vh;
+    padding:48px 20px 80px;
+    counter-reset:watched;
+  }
+  /* faint grid */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(61,255,138,.04) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(61,255,138,.04) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+
+  header{text-align:center;margin-bottom:40px;position:relative}
+  .eyebrow{letter-spacing:.35em;font-size:.75rem;color:var(--doom);text-transform:uppercase}
+  h1{
+    font-family:'Bebas Neue',sans-serif;font-weight:400;
+    font-size:clamp(2.6rem,7vw,5rem);letter-spacing:.04em;line-height:1;margin:.3em 0 .2em;
+    background:linear-gradient(180deg,#fff 30%,var(--doom));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 40px rgba(61,255,138,.25);
+  }
+  .sub{color:var(--steel);max-width:620px;margin:0 auto;font-size:.95rem;line-height:1.6}
+  .legend{display:flex;gap:18px;justify-content:center;margin-top:18px;font-size:.8rem;color:var(--steel);flex-wrap:wrap}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .legend .l-must::before{background:var(--must)}
+  .legend .l-rec::before{background:var(--rec)}
+  .legend .l-num::before{background:var(--doom)}
+
+  /* ================= TREE ================= */
+  .tree{max-width:1300px;margin:0 auto;position:relative}
+
+  .root{
+    width:max-content;max-width:100%;margin:0 auto;
+    padding:22px 40px;text-align:center;position:relative;
+    background:linear-gradient(145deg,#0d1a12,#0a0f0c);
+    border:2px solid var(--doom);border-radius:14px;
+    box-shadow:0 0 30px rgba(61,255,138,.35), inset 0 0 25px rgba(61,255,138,.12);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  .root h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.2rem;letter-spacing:.06em}
+  .root p{color:var(--doom);font-size:.85rem;font-weight:600;letter-spacing:.1em}
+  @keyframes pulse{
+    50%{box-shadow:0 0 55px rgba(61,255,138,.6), inset 0 0 35px rgba(61,255,138,.2)}
+  }
+  /* trunk from root down */
+  .root::after{
+    content:"";position:absolute;left:50%;top:100%;width:2px;height:32px;
+    background:var(--doom);transform:translateX(-50%);
+  }
+
+  .branches{
+    display:flex;gap:18px;justify-content:center;
+    margin-top:32px;padding-top:32px;position:relative;list-style:none;
+  }
+  /* horizontal connector bar */
+  .branches::before{
+    content:"";position:absolute;top:0;left:10%;right:10%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--doom) 8%,var(--doom) 92%,transparent);
+    box-shadow:0 0 10px var(--doom);
+  }
+
+  .branch{flex:1 1 0;min-width:0;position:relative}
+  /* drop line from bar to branch head */
+  .branch::before{
+    content:"";position:absolute;left:50%;top:-32px;width:2px;height:32px;background:var(--doom-dim);
+  }
+
+  .branch-head{
+    text-align:center;padding:12px 10px;border-radius:10px;margin-bottom:22px;position:relative;
+    background:var(--panel);border:1px solid var(--line);
+    border-top:3px solid var(--accent);
+  }
+  .branch-head h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.45rem;letter-spacing:.05em;color:var(--accent)}
+  .branch-head small{color:var(--steel);font-size:.72rem;line-height:1.4;display:block;margin-top:2px}
+
+  /* vertical stem through the leaves */
+  .leaves{list-style:none;position:relative;padding-left:22px}
+  .leaves::before{
+    content:"";position:absolute;left:8px;top:-22px;bottom:26px;width:2px;
+    background:linear-gradient(var(--accent),var(--line));
+  }
+
+  .leaf{position:relative;margin-bottom:12px}
+  .leaf::before{ /* elbow connector */
+    content:"";position:absolute;left:-14px;top:24px;width:14px;height:2px;background:var(--line);
+  }
+  .leaf input{position:absolute;opacity:0;pointer-events:none}
+  .leaf input:checked{counter-increment:watched}
+
+  .card{
+    display:block;cursor:pointer;position:relative;
+    background:linear-gradient(160deg,#121922,#0c1117);
+    border:1px solid var(--line);border-radius:10px;padding:11px 12px 11px 44px;
+    transition:transform .2s, border-color .2s, box-shadow .2s, opacity .2s;
+  }
+  .card:hover{transform:translateX(4px);border-color:var(--accent);box-shadow:0 0 18px rgba(0,0,0,.6),0 0 12px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .num{
+    position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font-size:.7rem;font-weight:700;color:#04130a;background:var(--doom);
+  }
+  .title{font-weight:600;font-size:.9rem;line-height:1.3;display:block}
+  .meta{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:.72rem;color:var(--steel)}
+  .tag{padding:1px 7px;border-radius:20px;font-weight:700;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+  .must{background:rgba(255,77,94,.15);color:var(--must);border:1px solid rgba(255,77,94,.4)}
+  .rec{background:rgba(245,185,66,.12);color:var(--rec);border:1px solid rgba(245,185,66,.4)}
+  .why{display:block;font-size:.72rem;color:var(--steel);margin-top:5px;line-height:1.4}
+
+  /* watched state — pure CSS */
+  .leaf input:checked + .card{opacity:.55;border-color:var(--doom-dim)}
+  .leaf input:checked + .card .title{text-decoration:line-through;text-decoration-color:var(--doom)}
+  .leaf input:checked + .card .num{background:transparent;border:2px solid var(--doom);color:var(--doom)}
+  .leaf input:checked + .card .num::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);border-radius:50%;font-size:.8rem}
+  .leaf input:focus-visible + .card{outline:2px solid var(--doom);outline-offset:2px}
+
+  /* branch colours */
+  .b-saga {--accent:#ff4d5e}
+  .b-multi{--accent:#a77bff}
+  .b-mutant{--accent:#ffd23f}
+  .b-new  {--accent:#38c6ff}
+  .b-f4   {--accent:#4d8bff}
+
+  /* progress — counts checked boxes with CSS counters */
+  .progress{
+    margin:40px auto 0;max-width:420px;text-align:center;padding:16px;
+    border:1px dashed var(--doom-dim);border-radius:12px;background:rgba(15,20,28,.7);
+    font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;
+  }
+  .progress::before{content:"Watched: " counter(watched) " / 15";color:var(--doom)}
+  .progress small{display:block;font-family:'Inter',sans-serif;font-size:.75rem;color:var(--steel);letter-spacing:0;margin-top:4px}
+
+  footer{text-align:center;color:#5c6875;font-size:.72rem;margin-top:30px}
+
+  /* ============ MOBILE: becomes a vertical tree ============ */
+  @media (max-width:900px){
+    .branches{flex-direction:column;gap:26px;padding-top:0;margin-top:32px;padding-left:22px}
+    .branches::before{top:0;bottom:0;left:0;right:auto;width:2px;height:auto;
+      background:linear-gradient(var(--doom),var(--doom-dim) 90%,transparent)}
+    .root::after{left:22px}
+    .root{margin-left:0}
+    .branch::before{left:-22px;top:24px;width:22px;height:2px}
+    .branch-head{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Mission briefing · Multiverse threat level: critical</div>
+  <h1>Road to Doomsday</h1>
+  <p class="sub">Every title on Disney's official 15-title prep list, grouped by the story thread it feeds. The green numbers give the release order. Tap a card to mark it watched.</p>
+  <div class="legend">
+    <span class="l-must">Must watch</span>
+    <span class="l-rec">Recommended</span>
+    <span class="l-num">Release-order #</span>
+  </div>
+</header>
+
+<main class="tree">
+  <div class="root">
+    <h2>Avengers: Doomsday</h2>
+    <p>IN CINEMAS 17 DEC 2026 (AU) · 18 DEC WORLDWIDE</p>
+  </div>
+
+  <ul class="branches">
+
+    <!-- 1. Infinity Saga -->
+    <li class="branch b-saga">
+      <div class="branch-head">
+        <h3>The Infinity Saga</h3>
+        <small>Where the Avengers began, and how Steve's story ended</small>
+      </div>
+      <ul class="leaves">
+        <li class="leaf"><input type="checkbox" id="m3"><label class="card" for="m3">
+          <span class="num">3</span><span class="title">Captain America: The First Avenger</span>
+          <span class="meta">2011 · Film <span class="tag rec">Rec</span></span>
+          <span class="why">Steve Rogers' origin. He's back for Doomsday.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m4"><label class="card" for="m4">
+          <span class="num">4</span><span class="title">The Avengers</span>
+          <span class="meta">2012 · Film <span class="tag rec">Rec</span></span>
+          <span class="why">The team's first assemble.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m5"><label class="card" for="m5">
+          <span class="num">5</span><span class="title">Avengers: Infinity War</span>
+          <span class="meta">2018 · Film <span class="tag must">Must</span></span>
+          <span class="why">Part one of the Thanos story.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m6"><label class="card" for="m6">
+          <span class="num">6</span><span class="title">Avengers: Endgame</span>
+          <span class="meta">2019 · Film <span class="tag must">Must</span></span>
+          <span class="why">The finale. Time travel, Cap's ending, Tony's sacrifice.</span></label></li>
+      </ul>
+    </li>
+
+    <!-- 2. Multiverse -->
+    <li class="branch b-multi">
+      <div class="branch-head">
+        <h3>Multiverse &amp; TVA</h3>
+        <small>How reality started to break</small>
+      </div>
+      <ul class="leaves">
+        <li class="leaf"><input type="checkbox" id="m7"><label class="card" for="m7">
+          <span class="num">7</span><span class="title">Loki, Seasons 1–2</span>
+          <span class="meta">2021–23 · Series <span class="tag must">Must</span></span>
+          <span class="why">The TVA, the Sacred Timeline, and Loki's throne.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m9"><label class="card" for="m9">
+          <span class="num">9</span><span class="title">Spider-Man: No Way Home</span>
+          <span class="meta">2021 · Film <span class="tag must">Must</span></span>
+          <span class="why">The multiverse cracks open and visitors come through.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m10"><label class="card" for="m10">
+          <span class="num">10</span><span class="title">Doctor Strange in the Multiverse of Madness</span>
+          <span class="meta">2022 · Film <span class="tag rec">Rec</span></span>
+          <span class="why">Incursions: what happens when universes collide.</span></label></li>
+      </ul>
+    </li>
+
+    <!-- 3. Mutants -->
+    <li class="branch b-mutant">
+      <div class="branch-head">
+        <h3>The Mutants</h3>
+        <small>The X-Men return from the Fox universe</small>
+      </div>
+      <ul class="leaves">
+        <li class="leaf"><input type="checkbox" id="m1"><label class="card" for="m1">
+          <span class="num">1</span><span class="title">X-Men</span>
+          <span class="meta">2000 · Film <span class="tag rec">Rec</span></span>
+          <span class="why">Meet Xavier, Magneto and Cyclops.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m2"><label class="card" for="m2">
+          <span class="num">2</span><span class="title">X2</span>
+          <span class="meta">2003 · Film <span class="tag rec">Rec</span></span>
+          <span class="why">The original X-Men team at its peak.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m12"><label class="card" for="m12">
+          <span class="num">12</span><span class="title">Deadpool &amp; Wolverine</span>
+          <span class="meta">2024 · Film <span class="tag must">Must</span></span>
+          <span class="why">The Fox universe meets the TVA.</span></label></li>
+      </ul>
+    </li>
+
+    <!-- 4. New Avengers -->
+    <li class="branch b-new">
+      <div class="branch-head">
+        <h3>The New Guard</h3>
+        <small>Heroes who will step up after Endgame</small>
+      </div>
+      <ul class="leaves">
+        <li class="leaf"><input type="checkbox" id="m8"><label class="card" for="m8">
+          <span class="num">8</span><span class="title">Shang-Chi and the Legend of the Ten Rings</span>
+          <span class="meta">2021 · Film <span class="tag rec">Rec</span></span>
+          <span class="why">The Ten Rings and their mysterious beacon.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m11"><label class="card" for="m11">
+          <span class="num">11</span><span class="title">Black Panther: Wakanda Forever</span>
+          <span class="meta">2022 · Film <span class="tag rec">Rec</span></span>
+          <span class="why">Shuri, M'Baku and Namor's world.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m13"><label class="card" for="m13">
+          <span class="num">13</span><span class="title">Captain America: Brave New World</span>
+          <span class="meta">2025 · Film <span class="tag must">Must</span></span>
+          <span class="why">Sam Wilson as the new Captain America.</span></label></li>
+        <li class="leaf"><input type="checkbox" id="m14"><label class="card" for="m14">
+          <span class="num">14</span><span class="title">Thunderbolts*</span>
+          <span class="meta">2025 · Film <span class="tag must">Must</span></span>
+          <span class="why">A brand-new Avengers lineup takes shape.</span></label></li>
+      </ul>
+    </li>
+
+    <!-- 5. Fantastic Four -->
+    <li class="branch b-f4">
+      <div class="branch-head">
+        <h3>First Family</h3>
+        <small>The setup for Doom's arrival</small>
+      </div>
+      <ul class="leaves">
+        <li class="leaf"><input type="checkbox" id="m15"><label class="card" for="m15">
+          <span class="num">15</span><span class="title">The Fantastic Four: First Steps</span>
+          <span class="meta">2025 · Film <span class="tag must">Must</span></span>
+          <span class="why">The final stop. Don't skip the post-credits scene.</span></label></li>
+      </ul>
+    </li>
+
+  </ul>
+
+  <div class="progress"><small>Short on time? Watch just the red "Must" titles.</small></div>
+</main>
+
+<footer>Fan-made watch guide. Not affiliated with Marvel Studios or Disney.</footer>
+
+</body>
+</html>
