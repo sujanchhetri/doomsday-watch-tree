@@ -169,6 +169,13 @@
     background:var(--panel);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s,color .2s}
   .links a:hover,.links a:focus-visible{border-color:var(--doom);color:var(--doom);box-shadow:0 0 14px rgba(61,255,138,.35);outline:none}
   .links svg{width:16px;height:16px;fill:currentColor}
+  .visitors{display:inline-flex;align-items:center;gap:8px;margin:4px 0 14px;padding:6px 6px 6px 12px;
+    border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--steel);
+    font-size:.78rem;font-weight:600;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+  .visitors:hover{border-color:var(--doom);box-shadow:0 0 14px rgba(61,255,138,.3)}
+  .visitors .dot{width:8px;height:8px;border-radius:50%;background:var(--doom);box-shadow:0 0 8px var(--doom);animation:blink 1.6s ease-in-out infinite}
+  .visitors img{height:20px;display:block;border-radius:999px}
+  @keyframes blink{50%{opacity:.3}}
 
   /* ============ MOBILE: becomes a vertical tree ============ */
   @media (max-width:900px){
@@ -328,6 +335,10 @@
 </main>
 
 <footer>
+  <a class="visitors" href="https://hits.sh/sujanchhetri.github.io/doomsday-watch-tree/" target="_blank" rel="noopener" title="Visitor stats">
+    <span class="dot" aria-hidden="true"></span>
+    <img src="https://hits.sh/sujanchhetri.github.io/doomsday-watch-tree.svg?label=visitors&color=3dff8a&labelColor=0f141c&style=flat-square" alt="Visitor count" height="20" loading="lazy">
+  </a>
   <p class="made">Built by Sujan Chhetri</p>
   <nav class="links" aria-label="Creator links">
     <a href="https://najusdigital.com" target="_blank" rel="noopener">
