@@ -9,7 +9,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-builder-CE422B?style=for-the-badge&logo=rust&logoColor=white)
-![Tiny JS](https://img.shields.io/badge/JavaScript-12_lines-0f141c?style=for-the-badge)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
 ![Release](https://img.shields.io/badge/In_cinemas-17_Dec_2026_(AU)_·_18_Dec_worldwide-ff4d5e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
@@ -49,8 +49,14 @@
 - 🎬 **Animated.** Cascading entrance, energy connectors, a glitching title and card hover effects, all in CSS. Motion switches off for users who turn on "reduce motion".
 - 🦀 **Data-driven, built with Rust.** Every title lives in one TOML file. A small Rust program checks it and generates the page.
 - 👁️ **Visitor counter.** A live count in the footer from [hits.sh](https://hits.sh), served as a plain image. The README has its own **repo views** badge, so README visits don't inflate the site count.
+- ⏳ **Live countdown** to release day, with flip-style digits. It switches to "Now in cinemas" on the day.
+- ✨ **Energy field.** Green particles drift up the page, link up and scatter away from your cursor (canvas, TypeScript).
+- 🎉 **Confetti on every tick**, and a full-screen celebration with a toast when all 15 are done.
+- 🧲 **3D tilt.** Cards lean towards your cursor with a moving glow (mouse and trackpad only).
+- 📊 **Progress meter** that fills as you tick, plus a "Clear my ticks" button.
 - 💾 **Remembers your progress.** Ticks are saved in your browser (localStorage), so they're still there when you come back. Nothing is sent anywhere.
-- ⚡ **Zero runtime dependencies.** The output is one static HTML file. The only script is the 12-line progress saver.
+- ♿ **Respects "reduce motion".** Particles, confetti, tilt and CSS animation all switch off.
+- ⚡ **Zero runtime dependencies.** Static HTML plus a few small compiled TypeScript modules.
 
 <div align="center">
 <img src="assets/preview-mobile.png" alt="Mobile preview" width="280">
@@ -99,16 +105,39 @@ Mistakes get a clear message instead of a broken page:
 
 Need a whole new branch? Add a `[[branch]]` block with `name`, `tagline` and `accent`.
 
+## 🟦 TypeScript
+
+Everything interactive is written in TypeScript (strict mode) in `ts/`, and compiled to plain ES modules in `assets/js/`:
+
+| Module | What it does |
+|---|---|
+| `main.ts` | Entry point: starts everything |
+| `tracker.ts` | Saves ticks, fills the meter, triggers the celebration |
+| `countdown.ts` | Live release countdown with flip digits |
+| `particles.ts` | Canvas energy field that reacts to the pointer |
+| `confetti.ts` | Burst and full-screen confetti on an overlay canvas |
+| `interactions.ts` | 3D card tilt and scroll reveals |
+| `motion.ts` | Shared helpers (reduced motion, canvas sizing) |
+
+```bash
+npm install
+npm run build      # compile ts/ → assets/js/
+npm run watch      # recompile on save
+```
+
+The compiled JS is committed so GitHub Pages can serve it with no build step. CI checks it's up to date.
+
 ## 🛠️ Run it locally
 
 ```bash
 git clone https://github.com/sujanchhetri/doomsday-watch-tree.git
 cd doomsday-watch-tree
-cargo run --release      # needs Rust: https://rustup.rs
-open index.html          # or just double-click it
+npm install && npm run build   # TypeScript → assets/js
+cargo run --release            # data → index.html (needs Rust: https://rustup.rs)
+python3 -m http.server 8000    # then open http://localhost:8000
 ```
 
-Only want to look at the page? Skip Cargo and open `index.html`.
+Use a local server rather than double-clicking `index.html`: browsers don't load JavaScript modules from `file://`.
 
 ## 🌐 Deploy your own
 
@@ -127,9 +156,12 @@ doomsday-watch-tree/
 ├── src/
 │   └── main.rs              # 🦀 Rust builder + validator
 ├── Cargo.toml
+├── ts/                      # 🟦 TypeScript source (effects, tracker, countdown)
+├── assets/js/               # compiled JavaScript (served by Pages)
+├── package.json, tsconfig.json
 ├── index.html               # generated output (served by Pages)
 ├── .github/workflows/
-│   └── check.yml            # CI: fails if index.html is out of date
+│   └── check.yml            # CI: type-checks TS, then fails if JS or index.html is out of date
 ├── assets/                  # README screenshots
 ├── LICENSE
 └── README.md

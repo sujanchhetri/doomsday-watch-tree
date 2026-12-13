@@ -18,6 +18,7 @@
 [event]
 name  = "Avengers: Doomsday"
 dates = "IN CINEMAS 17 DEC 2026 (AU) · 18 DEC WORLDWIDE"
+release = "2026-12-17"   # countdown target (midnight, viewer's time zone)
 
 # ── Branch 1 ─────────────────────────────────────────────────
 [[branch]]
