@@ -8,10 +8,12 @@
 &nbsp;
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-builder-CE422B?style=for-the-badge&logo=rust&logoColor=white)
 ![No JS](https://img.shields.io/badge/JavaScript-0_lines-0f141c?style=for-the-badge)
 
 ![Release](https://img.shields.io/badge/In_cinemas-17_Dec_2026_(AU)_·_18_Dec_worldwide-ff4d5e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+[![Build check](https://github.com/sujanchhetri/doomsday-watch-tree/actions/workflows/check.yml/badge.svg)](https://github.com/sujanchhetri/doomsday-watch-tree/actions/workflows/check.yml)
 
 <br>
 
@@ -43,19 +45,67 @@
 - ✅ **Tap to mark watched.** Cards strike through, and a progress counter updates. Both run in **pure CSS**: hidden checkboxes plus CSS counters.
 - 🏷️ **Must / Recommended tags** and release-order numbers on every card.
 - 📱 **Responsive.** Horizontal tree on desktop, vertical tree on mobile.
-- ⚡ **Zero dependencies.** One HTML file, no build step, no JavaScript.
+- 🎬 **Animated.** Cascading entrance, energy connectors, a glitching title and card hover effects, all in CSS. Motion switches off for users who turn on "reduce motion".
+- 🦀 **Data-driven, built with Rust.** Every title lives in one TOML file. A small Rust program checks it and generates the page.
+- ⚡ **Zero runtime dependencies.** The output is one static HTML file with no JavaScript.
 
 <div align="center">
 <img src="assets/preview-mobile.png" alt="Mobile preview" width="280">
 </div>
+
+## 🦀 How it works
+
+```
+data/titles.toml  ──┐
+                    ├──►  cargo run --release  ──►  index.html
+templates/page.html ┘
+```
+
+The Rust builder (`src/main.rs`):
+
+1. reads **`data/titles.toml`**, the only file you edit;
+2. **validates** it: unique release numbers that run 1 to N with no gaps, valid hex accent colours, and no empty branches;
+3. **escapes** every value and renders the branches into the template;
+4. fills in the total count (`/ 15`) and the staggered animation timings automatically;
+5. writes **`index.html`**, which GitHub Pages serves as-is.
+
+### ➕ Add or edit a title
+
+```toml
+[[branch.title]]
+num = 16
+title = "Some New Film"
+year = "2026"
+kind = "Film"
+priority = "must"   # or "rec"
+why = "One line on why it matters."
+```
+
+Then rebuild:
+
+```bash
+cargo run --release            # ✓ Built index.html: 5 branches, 16 titles
+```
+
+Mistakes get a clear message instead of a broken page:
+
+```
+✗ data/titles.toml needs fixing:
+  • number 3 is used more than once ("Some New Film")
+```
+
+Need a whole new branch? Add a `[[branch]]` block with `name`, `tagline` and `accent`.
 
 ## 🛠️ Run it locally
 
 ```bash
 git clone https://github.com/sujanchhetri/doomsday-watch-tree.git
 cd doomsday-watch-tree
-open index.html        # or just double-click it
+cargo run --release      # needs Rust: https://rustup.rs
+open index.html          # or just double-click it
 ```
+
+Only want to look at the page? Skip Cargo and open `index.html`.
 
 ## 🌐 Deploy your own
 
@@ -67,9 +117,17 @@ open index.html        # or just double-click it
 
 ```
 doomsday-watch-tree/
-├── index.html        # the whole site (HTML + CSS)
-├── assets/           # README screenshots
-├── .nojekyll
+├── data/
+│   └── titles.toml          # ✏️  the watch list (edit this)
+├── templates/
+│   └── page.html            # page layout, styles and animations
+├── src/
+│   └── main.rs              # 🦀 Rust builder + validator
+├── Cargo.toml
+├── index.html               # generated output (served by Pages)
+├── .github/workflows/
+│   └── check.yml            # CI: fails if index.html is out of date
+├── assets/                  # README screenshots
 ├── LICENSE
 └── README.md
 ```

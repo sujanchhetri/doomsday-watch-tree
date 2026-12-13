@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<!-- {{GENERATED_NOTE}} -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fan-made watch-order tree for Avengers: Doomsday: the {{TOTAL}} MCU films and shows to watch first, grouped by story thread.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Road to Avengers: Doomsday: Watch Tree">
+<meta property="og:description" content="The {{TOTAL}} titles to watch before Avengers: Doomsday, mapped as a story tree. Tap to track what you've watched.">
+<meta property="og:url" content="https://sujanchhetri.github.io/doomsday-watch-tree/">
+<meta property="og:image" content="https://sujanchhetri.github.io/doomsday-watch-tree/assets/preview-desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%2307090d' stroke='%233dff8a' stroke-width='4'/%3E%3C/svg%3E">
+<title>Road to Avengers: Doomsday — Watch Tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090d;
+    --panel:#0f141c;
+    --line:#2b3a2f;
+    --doom:#3dff8a;       /* Doom green */
+    --doom-dim:#1d7a45;
+    --steel:#9aa7b4;
+    --text:#e8edf2;
+    --must:#ff4d5e;
+    --rec:#f5b942;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(61,255,138,.18), transparent 55%),
+      radial-gradient(circle at 15% 80%, rgba(80,120,255,.08), transparent 40%),
+      var(--bg);
+    min-height:100vh;
+    padding:48px 20px 80px;
+    counter-reset:watched;
+  }
+  /* faint grid */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(61,255,138,.04) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(61,255,138,.04) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+
+  header{text-align:center;margin-bottom:40px;position:relative}
+  .eyebrow{letter-spacing:.35em;font-size:.75rem;color:var(--doom);text-transform:uppercase}
+  h1{
+    font-family:'Bebas Neue',sans-serif;font-weight:400;
+    font-size:clamp(2.6rem,7vw,5rem);letter-spacing:.04em;line-height:1;margin:.3em 0 .2em;
+    background:linear-gradient(180deg,#fff 30%,var(--doom));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 40px rgba(61,255,138,.25);
+  }
+  .sub{color:var(--steel);max-width:620px;margin:0 auto;font-size:.95rem;line-height:1.6}
+  .legend{display:flex;gap:18px;justify-content:center;margin-top:18px;font-size:.8rem;color:var(--steel);flex-wrap:wrap}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .legend .l-must::before{background:var(--must)}
+  .legend .l-rec::before{background:var(--rec)}
+  .legend .l-num::before{background:var(--doom)}
+
+  /* ================= TREE ================= */
+  .tree{max-width:1300px;margin:0 auto;position:relative}
+
+  .root{
+    width:max-content;max-width:100%;margin:0 auto;
+    padding:22px 40px;text-align:center;position:relative;
+    background:linear-gradient(145deg,#0d1a12,#0a0f0c);
+    border:2px solid var(--doom);border-radius:14px;
+    box-shadow:0 0 30px rgba(61,255,138,.35), inset 0 0 25px rgba(61,255,138,.12);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  .root h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.2rem;letter-spacing:.06em}
+  .root p{color:var(--doom);font-size:.85rem;font-weight:600;letter-spacing:.1em}
+  @keyframes pulse{
+    50%{box-shadow:0 0 55px rgba(61,255,138,.6), inset 0 0 35px rgba(61,255,138,.2)}
+  }
+  /* trunk from root down */
+  .root::after{
+    content:"";position:absolute;left:50%;top:100%;width:2px;height:32px;
+    background:var(--doom);transform:translateX(-50%);
+  }
+
+  .branches{
+    display:flex;gap:18px;justify-content:center;
+    margin-top:32px;padding-top:32px;position:relative;list-style:none;
+  }
+  /* horizontal connector bar */
+  .branches::before{
+    content:"";position:absolute;top:0;left:10%;right:10%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--doom) 8%,var(--doom) 92%,transparent);
+    box-shadow:0 0 10px var(--doom);
+  }
+
+  .branch{flex:1 1 0;min-width:0;position:relative}
+  /* drop line from bar to branch head */
+  .branch::before{
+    content:"";position:absolute;left:50%;top:-32px;width:2px;height:32px;background:var(--doom-dim);
+  }
+
+  .branch-head{
+    text-align:center;padding:12px 10px;border-radius:10px;margin-bottom:22px;position:relative;
+    background:var(--panel);border:1px solid var(--line);
+    border-top:3px solid var(--accent);
+  }
+  .branch-head h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.45rem;letter-spacing:.05em;color:var(--accent)}
+  .branch-head small{color:var(--steel);font-size:.72rem;line-height:1.4;display:block;margin-top:2px}
+
+  /* vertical stem through the leaves */
+  .leaves{list-style:none;position:relative;padding-left:22px}
+  .leaves::before{
+    content:"";position:absolute;left:8px;top:-22px;bottom:26px;width:2px;
+    background:linear-gradient(var(--accent),var(--line));
+  }
+
+  .leaf{position:relative;margin-bottom:12px}
+  .leaf::before{ /* elbow connector */
+    content:"";position:absolute;left:-14px;top:24px;width:14px;height:2px;background:var(--line);
+  }
+  .leaf input{position:absolute;opacity:0;pointer-events:none}
+  .leaf input:checked{counter-increment:watched}
+
+  .card{
+    display:block;cursor:pointer;position:relative;
+    background:linear-gradient(160deg,#121922,#0c1117);
+    border:1px solid var(--line);border-radius:10px;padding:11px 12px 11px 44px;
+    transition:transform .2s, border-color .2s, box-shadow .2s, opacity .2s;
+  }
+  .card:hover{transform:translateX(4px);border-color:var(--accent);box-shadow:0 0 18px rgba(0,0,0,.6),0 0 12px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .num{
+    position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font-size:.7rem;font-weight:700;color:#04130a;background:var(--doom);
+  }
+  .title{font-weight:600;font-size:.9rem;line-height:1.3;display:block}
+  .meta{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:.72rem;color:var(--steel)}
+  .tag{padding:1px 7px;border-radius:20px;font-weight:700;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+  .must{background:rgba(255,77,94,.15);color:var(--must);border:1px solid rgba(255,77,94,.4)}
+  .rec{background:rgba(245,185,66,.12);color:var(--rec);border:1px solid rgba(245,185,66,.4)}
+  .why{display:block;font-size:.72rem;color:var(--steel);margin-top:5px;line-height:1.4}
+
+  /* watched state — pure CSS */
+  .leaf input:checked + .card{opacity:.55;border-color:var(--doom-dim)}
+  .leaf input:checked + .card .title{text-decoration:line-through;text-decoration-color:var(--doom)}
+  .leaf input:checked + .card .num{background:transparent;border:2px solid var(--doom);color:var(--doom)}
+  .leaf input:checked + .card .num::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);border-radius:50%;font-size:.8rem}
+  .leaf input:focus-visible + .card{outline:2px solid var(--doom);outline-offset:2px}
+
+  /* branch colours */
+
+  /* progress — counts checked boxes with CSS counters */
+  .progress{
+    margin:40px auto 0;max-width:420px;text-align:center;padding:16px;
+    border:1px dashed var(--doom-dim);border-radius:12px;background:rgba(15,20,28,.7);
+    font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;
+  }
+  .progress::before{content:"Watched: " counter(watched) " / {{TOTAL}}";color:var(--doom)}
+  .progress small{display:block;font-family:'Inter',sans-serif;font-size:.75rem;color:var(--steel);letter-spacing:0;margin-top:4px}
+
+  footer{text-align:center;color:#5c6875;font-size:.72rem;margin-top:30px;line-height:1.8}
+  .made{font-size:.85rem;color:var(--steel);margin-bottom:6px}
+  .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .links a{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+    color:var(--text);text-decoration:none;font-size:.82rem;font-weight:600;
+    background:var(--panel);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s,color .2s}
+  .links a:hover,.links a:focus-visible{border-color:var(--doom);color:var(--doom);box-shadow:0 0 14px rgba(61,255,138,.35);outline:none}
+  .links svg{width:16px;height:16px;fill:currentColor}
+
+  /* ============ MOBILE: becomes a vertical tree ============ */
+  @media (max-width:900px){
+    .branches{flex-direction:column;gap:26px;padding-top:0;margin-top:32px;padding-left:22px}
+    .branches::before{top:0;bottom:0;left:0;right:auto;width:2px;height:auto;
+      background:linear-gradient(var(--doom),var(--doom-dim) 90%,transparent)}
+    .root::after{left:22px}
+    .root{margin-left:0}
+    .branch::before{left:-22px;top:24px;width:22px;height:2px}
+    .branch-head{text-align:left}
+  }
+
+  /* ================= ANIMATIONS & EFFECTS ================= */
+
+  /* drifting starfield */
+  body::after{
+    content:"";position:fixed;inset:-50%;pointer-events:none;z-index:-1;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.7),transparent),
+      radial-gradient(1px 1px at 70% 80%,rgba(255,255,255,.5),transparent),
+      radial-gradient(1.5px 1.5px at 40% 60%,rgba(61,255,138,.8),transparent),
+      radial-gradient(1px 1px at 85% 20%,rgba(255,255,255,.6),transparent),
+      radial-gradient(1.5px 1.5px at 10% 85%,rgba(61,255,138,.6),transparent),
+      radial-gradient(1px 1px at 55% 15%,rgba(255,255,255,.5),transparent);
+    background-size:300px 300px;
+    animation:drift 90s linear infinite;
+  }
+  @keyframes drift{to{transform:translate(300px,300px)}}
+
+  /* header entrance + title shimmer & glitch flicker */
+  header > *{opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+  header .eyebrow{animation-delay:.1s}
+  header h1{animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) forwards, flicker 6s 2s infinite}
+  header .sub{animation-delay:.45s}
+  header .legend{animation-delay:.6s}
+  h1{background:linear-gradient(110deg,#fff 20%,var(--doom) 40%,#fff 50%,var(--doom) 70%);
+     background-size:250% 100%;-webkit-background-clip:text;background-clip:text;
+     animation:shimmer 5s linear infinite}
+  header h1{background-size:250% 100%}
+  @keyframes shimmer{to{background-position:-250% 0}}
+  @keyframes flicker{
+    0%,92%,100%{transform:none;filter:none}
+    93%{transform:translateX(-3px) skewX(-8deg);filter:drop-shadow(3px 0 #ff4d5e) drop-shadow(-3px 0 #38c6ff)}
+    94%{transform:translateX(3px)}
+    95%{transform:none;filter:drop-shadow(-2px 0 #3dff8a)}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+  /* root: spinning energy border */
+  .root{opacity:0;animation:pop .7s .8s cubic-bezier(.3,1.5,.5,1) forwards, pulse 3s 1.5s ease-in-out infinite;isolation:isolate;overflow:visible}
+  .root::before{
+    content:"";position:absolute;inset:-3px;border-radius:16px;z-index:-1;
+    background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--doom) 85%,#fff 90%,transparent 100%);
+    animation:spin 4s linear infinite;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;padding:3px;
+  }
+  @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  @keyframes spin{to{--a:360deg}}
+  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  .root::after{transform-origin:top;transform:translateX(-50%) scaleY(0);animation:growY .4s 1.4s forwards}
+  @keyframes growY{to{transform:translateX(-50%) scaleY(1)}}
+
+  /* connector bar draws outward, then an energy pulse runs along it */
+  .branches::before{transform:scaleX(0);animation:growX .7s 1.7s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes growX{to{transform:scaleX(1)}}
+  .branches::after{
+    content:"";position:absolute;top:-2px;left:10%;width:80px;height:6px;border-radius:6px;
+    background:radial-gradient(closest-side,#fff,var(--doom) 50%,transparent);
+    filter:blur(1px);opacity:0;animation:zap 3.5s 2.6s ease-in-out infinite;
+  }
+  @keyframes zap{0%{left:10%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(90% - 80px);opacity:0}}
+
+  /* branches + cards cascade in */
+  .branch{opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+  .branch{animation-delay:var(--d,2.1s)}
+  .leaves::before{transform-origin:top;transform:scaleY(0);animation:grow 1s 2.6s ease-out forwards}
+  @keyframes grow{to{transform:scaleY(1)}}
+  .leaf{opacity:0;animation:slide .55s cubic-bezier(.2,.8,.2,1) forwards}
+  .leaf{animation-delay:var(--d,2.8s)}
+  @keyframes slide{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+  /* branch heading glow line */
+  .branch-head{overflow:hidden}
+  .branch-head::after{
+    content:"";position:absolute;top:-3px;left:-40%;width:40%;height:3px;
+    background:linear-gradient(90deg,transparent,#fff,transparent);
+    animation:sweep 4s 3.5s ease-in-out infinite;
+  }
+  @keyframes sweep{0%{left:-40%}40%,100%{left:110%}}
+
+  /* card hover: lift, tilt and light sweep */
+  .card{overflow:hidden;transform-style:preserve-3d}
+  .card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);
+    transform:translateX(-120%);transition:transform .7s ease;
+  }
+  .card:hover{transform:translateX(4px) translateY(-3px) perspective(600px) rotateY(-4deg)}
+  .card:hover::after{transform:translateX(120%)}
+  .card:hover .num{box-shadow:0 0 0 4px rgba(61,255,138,.2),0 0 14px var(--doom)}
+  .num{transition:box-shadow .25s}
+  .card:active{transform:scale(.97)}
+
+  /* "watched" burst */
+  .leaf input:checked + .card .num{animation:check .5s cubic-bezier(.3,1.8,.5,1)}
+  .leaf input:checked + .card{animation:snap .6s ease-out}
+  @keyframes check{0%{transform:translateY(-50%) scale(.3) rotate(-90deg)}100%{transform:translateY(-50%) scale(1)}}
+  @keyframes snap{0%{box-shadow:0 0 0 0 rgba(61,255,138,.7)}100%{box-shadow:0 0 0 16px rgba(61,255,138,0)}}
+
+  /* MUST tags breathe */
+  .must{animation:breathe 2.4s ease-in-out infinite}
+  @keyframes breathe{50%{box-shadow:0 0 10px rgba(255,77,94,.55)}}
+
+  /* progress box */
+  .progress{opacity:0;animation:rise .7s 3.6s forwards, glow 3s 4.3s ease-in-out infinite}
+  @keyframes glow{50%{border-color:var(--doom);box-shadow:0 0 22px rgba(61,255,138,.25)}}
+
+  /* mobile: vertical connector draws downward */
+  @media (max-width:900px){
+    .branches::before{transform-origin:top;transform:scaleY(0);animation:grow 1s 1.7s ease-out forwards}
+    .branches::after{display:none}
+  }
+
+  /* respect reduced-motion users */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    header>*,.root,.branch,.leaf,.progress{opacity:1!important}
+    .branches::before,.leaves::before{transform:none!important}
+    .root::after{transform:translateX(-50%)!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Mission briefing · Multiverse threat level: critical</div>
+  <h1>Road to Doomsday</h1>
+  <p class="sub">Every title on Disney's official {{TOTAL}}-title prep list, grouped by the story thread it feeds. The green numbers give the release order. Tap a card to mark it watched.</p>
+  <div class="legend">
+    <span class="l-must">Must watch</span>
+    <span class="l-rec">Recommended</span>
+    <span class="l-num">Release-order #</span>
+  </div>
+</header>
+
+<main class="tree">
+  <div class="root">
+    <h2>{{EVENT_NAME}}</h2>
+    <p>{{EVENT_DATES}}</p>
+  </div>
+
+  <ul class="branches">
+{{BRANCHES}}  </ul>
+
+  <div class="progress"><small>Short on time? Watch just the red "Must" titles.</small></div>
+</main>
+
+<footer>
+  <p class="made">Built by Sujan Chhetri</p>
+  <nav class="links" aria-label="Creator links">
+    <a href="https://najusdigital.com" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8Zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg>
+      najusdigital.com
+    </a>
+    <a href="https://github.com/sujanchhetri/doomsday-watch-tree" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      View on GitHub
+    </a>
+  </nav>
+  Fan-made watch guide. Not affiliated with Marvel Studios or Disney.
+</footer>
+
+</body>
+</html>

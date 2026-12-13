@@ -1,0 +1,170 @@
+# ─────────────────────────────────────────────────────────────
+#  Road to Avengers: Doomsday: watch list
+#
+#  This is the ONLY file you need to edit.
+#  After changing it, rebuild the page with:
+#
+#      cargo run --release
+#
+#  Fields for each title:
+#    num      release-order number (unique)
+#    title    display name
+#    year     e.g. "2019" or "2021–23"
+#    kind     "Film", "Series", "Special" ...
+#    priority "must" or "rec"
+#    why      one short line on why it matters
+# ─────────────────────────────────────────────────────────────
+
+[event]
+name  = "Avengers: Doomsday"
+dates = "IN CINEMAS 17 DEC 2026 (AU) · 18 DEC WORLDWIDE"
+
+# ── Branch 1 ─────────────────────────────────────────────────
+[[branch]]
+name    = "The Infinity Saga"
+tagline = "Where the Avengers began, and how Steve's story ended"
+accent  = "#ff4d5e"
+
+  [[branch.title]]
+  num = 3
+  title = "Captain America: The First Avenger"
+  year = "2011"
+  kind = "Film"
+  priority = "rec"
+  why = "Steve Rogers' origin. He's back for Doomsday."
+
+  [[branch.title]]
+  num = 4
+  title = "The Avengers"
+  year = "2012"
+  kind = "Film"
+  priority = "rec"
+  why = "The team's first assemble."
+
+  [[branch.title]]
+  num = 5
+  title = "Avengers: Infinity War"
+  year = "2018"
+  kind = "Film"
+  priority = "must"
+  why = "Part one of the Thanos story."
+
+  [[branch.title]]
+  num = 6
+  title = "Avengers: Endgame"
+  year = "2019"
+  kind = "Film"
+  priority = "must"
+  why = "The finale. Time travel, Cap's ending, Tony's sacrifice."
+
+# ── Branch 2 ─────────────────────────────────────────────────
+[[branch]]
+name    = "Multiverse & TVA"
+tagline = "How reality started to break"
+accent  = "#a77bff"
+
+  [[branch.title]]
+  num = 7
+  title = "Loki, Seasons 1–2"
+  year = "2021–23"
+  kind = "Series"
+  priority = "must"
+  why = "The TVA, the Sacred Timeline, and Loki's throne."
+
+  [[branch.title]]
+  num = 9
+  title = "Spider-Man: No Way Home"
+  year = "2021"
+  kind = "Film"
+  priority = "must"
+  why = "The multiverse cracks open and visitors come through."
+
+  [[branch.title]]
+  num = 10
+  title = "Doctor Strange in the Multiverse of Madness"
+  year = "2022"
+  kind = "Film"
+  priority = "rec"
+  why = "Incursions: what happens when universes collide."
+
+# ── Branch 3 ─────────────────────────────────────────────────
+[[branch]]
+name    = "The Mutants"
+tagline = "The X-Men return from the Fox universe"
+accent  = "#ffd23f"
+
+  [[branch.title]]
+  num = 1
+  title = "X-Men"
+  year = "2000"
+  kind = "Film"
+  priority = "rec"
+  why = "Meet Xavier, Magneto and Cyclops."
+
+  [[branch.title]]
+  num = 2
+  title = "X2"
+  year = "2003"
+  kind = "Film"
+  priority = "rec"
+  why = "The original X-Men team at its peak."
+
+  [[branch.title]]
+  num = 12
+  title = "Deadpool & Wolverine"
+  year = "2024"
+  kind = "Film"
+  priority = "must"
+  why = "The Fox universe meets the TVA."
+
+# ── Branch 4 ─────────────────────────────────────────────────
+[[branch]]
+name    = "The New Guard"
+tagline = "Heroes who will step up after Endgame"
+accent  = "#38c6ff"
+
+  [[branch.title]]
+  num = 8
+  title = "Shang-Chi and the Legend of the Ten Rings"
+  year = "2021"
+  kind = "Film"
+  priority = "rec"
+  why = "The Ten Rings and their mysterious beacon."
+
+  [[branch.title]]
+  num = 11
+  title = "Black Panther: Wakanda Forever"
+  year = "2022"
+  kind = "Film"
+  priority = "rec"
+  why = "Shuri, M'Baku and Namor's world."
+
+  [[branch.title]]
+  num = 13
+  title = "Captain America: Brave New World"
+  year = "2025"
+  kind = "Film"
+  priority = "must"
+  why = "Sam Wilson as the new Captain America."
+
+  [[branch.title]]
+  num = 14
+  title = "Thunderbolts*"
+  year = "2025"
+  kind = "Film"
+  priority = "must"
+  why = "A brand-new Avengers lineup takes shape."
+
+# ── Branch 5 ─────────────────────────────────────────────────
+[[branch]]
+name    = "First Family"
+tagline = "The setup for Doom's arrival"
+accent  = "#4d8bff"
+
+  [[branch.title]]
+  num = 15
+  title = "The Fantastic Four: First Steps"
+  year = "2025"
+  kind = "Film"
+  priority = "must"
+  why = "The final stop. Don't skip the post-credits scene."
